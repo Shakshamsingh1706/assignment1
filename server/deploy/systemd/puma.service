@@ -1,0 +1,18 @@
+[Unit]
+Description=Puma application server for Spree
+After=network.target
+
+[Service]
+Type=simple
+User=deploy
+WorkingDirectory=/var/www/spree/current
+Environment=RAILS_ENV=production
+ExecStart=/bin/bash -lc 'cd /var/www/spree/current && bundle exec puma -C config/puma.rb'
+Restart=always
+RestartSec=3
+KillMode=mixed
+StandardOutput=append:/var/www/spree/shared/log/puma_stdout.log
+StandardError=append:/var/www/spree/shared/log/puma_stderr.log
+
+[Install]
+WantedBy=multi-user.target
